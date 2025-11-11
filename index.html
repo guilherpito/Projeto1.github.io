@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitQuest - Transforme Seus Treinos em Jogo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="components/navbar.js"></script>
+    <script src="components/quest-card.js"></script>
+</head>
+<body class="bg-gray-100">
+    <custom-navbar></custom-navbar>
+    <main class="container mx-auto px-6 py-12" id="main-content" style="display: none;">
+<section class="mb-16 text-center">
+            <h1 class="text-5xl font-bold gradient-text mb-6">Bem-vindo ao FitQuest!</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Transforme sua rotina de exercícios em uma aventura épica. Complete desafios, ganhe XP e suba de nível!
+            </p>
+            <div class="mt-8 flex justify-center">
+                <div class="inline-flex items-center space-x-6 bg-white/80 px-6 py-3 rounded-full shadow-sm">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm font-medium text-gray-500">Seu XP:</span>
+                        <span class="text-lg font-bold text-indigo-600" id="user-xp">0</span>
+                    </div>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm font-medium text-gray-500">Nível:</span>
+                        <span class="text-lg font-bold text-amber-500" id="user-level">1</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-slate-800">Quests Disponíveis</h2>
+                <div class="flex items-center space-x-4">
+                    <button class="px-4 py-2 bg-white rounded-lg text-sm font-medium border border-gray-200 hover:bg-gray-50">
+                        Filtrar
+                    </button>
+                    <button class="px-4 py-2 bg-white rounded-lg text-sm font-medium border border-gray-200 hover:bg-gray-50">
+                        Ordenar
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="quests-container">
+<!-- Quest cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+        <section class="glass-card p-8 mb-12">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">Seu Progresso</h2>
+            <div class="mb-4">
+                <div class="flex justify-between text-sm text-gray-500 mb-1">
+                    <span>Nível {user.level}</span>
+                    <span>Nível {user.level + 1}</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="xp-bar" class="bg-gradient-to-r from-indigo-500 to-purple-600 h-3 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+            <p class="text-gray-600">Você está a <span class="font-medium text-indigo-600" id="xp-remaining">100</span> XP do próximo nível!</p>
+</section>
+    </main>
+    <section class="glass-card p-8 mb-12">
+        <h2 class="text-2xl font-bold text-slate-800 mb-6">Seus Conquistas</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="achievements-container">
+            <achievement-badge 
+                type="gold" 
+                title="Primeiros Passos" 
+                description="Complete sua primeira quest">
+            </achievement-badge>
+            <achievement-badge 
+                type="silver" 
+                title="Frequente" 
+                description="Visite a academia 5 dias seguidos">
+            </achievement-badge>
+            <achievement-badge 
+                type="bronze" 
+                title="Social" 
+                description="Convide um amigo">
+            </achievement-badge>
+            <achievement-badge 
+                type="default" 
+                title="Iniciante" 
+                description="Alcance nível 2">
+            </achievement-badge>
+        </div>
+    </section>
+    <script src="components/achievement-badge.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+        // Check if user is logged in (in a real app would use session/localStorage)
+        if (!window.location.href.includes('login.html')) {
+            document.getElementById('main-content').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
